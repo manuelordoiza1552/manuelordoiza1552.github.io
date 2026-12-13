@@ -1,3 +1,4 @@
+document.documentElement.classList.add("js");
 const THEMES = { sorrow: { rise: -0.28, lines: false }, vice: { rise: 0, lines: true }, hollow: { rise: 0.16, lines: false } };
 let T = { rise: 0, lines: true, rgb: ["0,245,212", "255,42,133"] };
 function setTheme(name, save) {
@@ -258,7 +259,14 @@ onScroll();
   if (!h1 || reduce) return;
   let n = 0;
   const walk = (node) => [...node.childNodes].forEach((c) => {
-    if (c.nodeType !== 3) return walk(c);
+    if (c.nodeType !== 3) {
+      if (c.classList && c.classList.contains("neon-gradient")) {
+        c.classList.add("ch");
+        c.style.animationDelay = `${0.15 + n * 0.05}s, 0s`;
+        return;
+      }
+      return walk(c);
+    }
     const frag = document.createDocumentFragment();
     [...c.textContent].forEach((ch) => {
       if (!ch.trim()) return frag.append(ch);

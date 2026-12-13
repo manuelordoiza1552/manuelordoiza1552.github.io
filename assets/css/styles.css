@@ -165,7 +165,7 @@ body {
 }
 
 .neon-gradient {
-  background: linear-gradient(90deg, var(--cyan), #38bdf8, var(--magenta));
+  background: linear-gradient(90deg, var(--cyan), var(--g2), var(--magenta));
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -182,7 +182,7 @@ body {
 .typewriter-line {
   font-family: 'JetBrains Mono', monospace;
   font-size: 1.08rem;
-  color: #e2e8f0;
+  color: var(--soft);
   margin-bottom: 1.1rem;
 }
 
@@ -225,7 +225,7 @@ body {
   font-weight: 700;
   font-size: 0.94rem;
   text-decoration: none;
-  background: linear-gradient(135deg, var(--cyan), #00bbf9);
+  background: linear-gradient(135deg, var(--cyan), var(--g2));
   color: var(--on-accent);
   box-shadow: 0 0 24px rgba(var(--cyan-rgb), 0.35);
   transition: transform 0.25s, box-shadow 0.25s;
@@ -798,7 +798,7 @@ body {
   padding: 0.25rem 0.65rem;
   border-radius: 999px;
   background: rgba(var(--magenta-rgb), 0.12);
-  color: #f472b6;
+  color: var(--magenta);
   border: 1px solid rgba(var(--magenta-rgb), 0.3);
 }
 
@@ -869,13 +869,13 @@ body {
   cursor: pointer;
 }
 
-.reveal {
+.js .reveal {
   opacity: 0;
   transform: translateY(26px);
   transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
-.reveal.visible {
+.js .reveal.visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -932,10 +932,15 @@ h1,h2,h3,.hero-title,.nav-brand,.monogram{font-family:var(--font-display),'Space
 [data-theme=sorrow] .scene::before{left:0;right:0;bottom:0;height:150px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='120' viewBox='0 0 600 120'%3E%3Cpath d='M0 50Q150 5 300 50T600 50V120H0Z' fill='%234fd1c5' fill-opacity='.13'/%3E%3C/svg%3E") repeat-x 0 100%/600px 120px;animation:wave 14s linear infinite}
 [data-theme=sorrow] .scene::after{left:0;right:0;bottom:0;height:100px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='120' viewBox='0 0 600 120'%3E%3Cpath d='M0 50Q150 5 300 50T600 50V120H0Z' fill='%234fd1c5' fill-opacity='.09'/%3E%3C/svg%3E") repeat-x 0 100%/600px 120px;animation:wave 24s linear infinite reverse}
 [data-theme=vice] body{background-image:linear-gradient(180deg,#14061f 0%,#2a0a3d 55%,#5a1450 100%);background-attachment:fixed}
-[data-theme=vice] .scene::before{left:50%;bottom:14vh;width:46vmin;height:46vmin;border-radius:50%;transform:translateX(-50%);background:linear-gradient(#ffd166,#ff4f9a 60%,#8a2be2);opacity:.45;-webkit-mask:repeating-linear-gradient(#000 0 9px,transparent 9px 13px);mask:repeating-linear-gradient(#000 0 9px,transparent 9px 13px)}
+[data-theme=vice] .scene::before{left:50%;bottom:14vh;width:46vmin;height:46vmin;border-radius:50%;transform:translateX(-50%);background:linear-gradient(#ffd166,#ff4f9a 60%,#8a2be2);opacity:.3;-webkit-mask:repeating-linear-gradient(#000 0 9px,transparent 9px 13px);mask:repeating-linear-gradient(#000 0 9px,transparent 9px 13px)}
 [data-theme=vice] .scene::after{left:-50%;right:-50%;bottom:0;height:38vh;background:linear-gradient(rgba(255,79,154,.4) 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,rgba(255,79,154,.4) 1px,transparent 1px) 0 0/60px 60px;transform:perspective(300px) rotateX(62deg);transform-origin:bottom;animation:gridMove 2s linear infinite;-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000)}
 [data-theme=hollow] .scene::before{inset:-20%;background:radial-gradient(40% 30% at 25% 30%,rgba(var(--cyan-rgb),.07),transparent),radial-gradient(35% 30% at 75% 70%,rgba(var(--cyan-rgb),.05),transparent);animation:fog 26s ease-in-out infinite alternate}
 [data-theme=hollow] .scene::after{inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.75) 100%)}
 .theme-switch{position:fixed;right:16px;bottom:16px;z-index:400;display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(var(--bg-rgb),.85);border:1px solid var(--border);backdrop-filter:blur(10px)}
 .theme-switch button{font:600 .72rem 'JetBrains Mono',monospace;color:var(--muted);background:none;border:0;padding:.45rem .8rem;border-radius:999px;cursor:pointer;transition:.25s}
 .theme-switch button.on{background:var(--cyan);color:var(--on-accent)}
+
+.neon-gradient.ch{animation:chIn .75s cubic-bezier(.2,.8,.2,1) forwards,gradShift 6s ease infinite}
+.btn-neon-sm{white-space:nowrap}
+
+[data-theme=sorrow]{--g2:#8fe3d9}[data-theme=vice]{--g2:#ff8a5b}[data-theme=hollow]{--g2:#9ccfe0}
