@@ -168,9 +168,11 @@ body {
   background: linear-gradient(90deg, var(--cyan), #38bdf8, var(--magenta));
   background-size: 200% auto;
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: gradientFlow 4s linear infinite;
 }
+
 
 @keyframes gradientFlow {
   0% { background-position: 0% center; }
