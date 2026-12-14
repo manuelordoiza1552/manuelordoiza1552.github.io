@@ -9,6 +9,302 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Cinzel:wght@500;700&family=Bebas+Neue&display=swap" rel="stylesheet" />
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"sorrow"}catch(e){document.documentElement.dataset.theme="sorrow"}</script>
   <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Ajuste exclusivo para celular y tablet (no afecta al PC) -->
+  <style>
+    @media (hover: none) {
+      .cursor-glow {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 900px) {
+      html, body {
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+
+      .container {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+        box-sizing: border-box;
+      }
+
+      /* Barra de navegación flotante adaptada a celular */
+      .floating-nav {
+        width: calc(100% - 20px) !important;
+        max-width: 100% !important;
+        left: 10px !important;
+        right: 10px !important;
+        top: 10px !important;
+        transform: none !important;
+        padding: 10px 14px !important;
+        border-radius: 16px !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+        box-sizing: border-box;
+      }
+
+      .floating-nav .nav-items {
+        order: 3;
+        width: 100% !important;
+        display: flex !important;
+        justify-content: space-between !important;
+        gap: 6px !important;
+        padding-top: 8px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        overflow-x: auto;
+      }
+
+      .floating-nav .nav-link {
+        font-size: 0.78rem !important;
+        padding: 4px 6px !important;
+        white-space: nowrap;
+      }
+
+      /* Sección Hero en 1 columna */
+      .hero {
+        padding-top: 125px !important;
+        padding-bottom: 48px !important;
+        min-height: auto !important;
+      }
+
+      .hero-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 28px !important;
+      }
+
+      .hero-left,
+      .hero-right {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+
+      .location-pill {
+        font-size: 0.78rem !important;
+        padding: 6px 12px !important;
+        line-height: 1.4;
+        max-width: 100%;
+      }
+
+      .hero-title {
+        font-size: clamp(2.1rem, 9.5vw, 3.1rem) !important;
+        line-height: 1.1 !important;
+        word-break: break-word;
+      }
+
+      .typewriter-line {
+        font-size: 0.92rem !important;
+        min-height: 2.6em;
+        flex-wrap: wrap;
+      }
+
+      .hero-bio {
+        font-size: 0.95rem !important;
+        line-height: 1.6 !important;
+      }
+
+      .hero-cta {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+        width: 100% !important;
+      }
+
+      .hero-cta a {
+        width: 100% !important;
+        text-align: center !important;
+        justify-content: center !important;
+        box-sizing: border-box;
+      }
+
+      .bento-metrics {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 8px !important;
+        width: 100% !important;
+      }
+
+      .metric-box {
+        padding: 10px 6px !important;
+        text-align: center !important;
+      }
+
+      .metric-val {
+        font-size: 1.05rem !important;
+      }
+
+      .metric-lbl {
+        font-size: 0.68rem !important;
+        line-height: 1.25;
+      }
+
+      /* Tarjeta de perfil */
+      .profile-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+        overflow: hidden;
+      }
+
+      .profile-img-wrap.avatar-art {
+        min-height: 220px !important;
+        overflow: hidden;
+      }
+
+      .profile-footer {
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+      }
+
+      /* Secciones y grillas en 1 columna */
+      .section {
+        padding: 56px 0 !important;
+      }
+
+      .section-head h2 {
+        font-size: clamp(1.65rem, 6.8vw, 2.2rem) !important;
+        line-height: 1.2 !important;
+      }
+
+      .filter-bar {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+      }
+
+      .filter-btn {
+        font-size: 0.8rem !important;
+        padding: 8px 12px !important;
+        flex: 1 1 auto;
+        text-align: center;
+      }
+
+      .projects-bento,
+      .stack-bento,
+      .exp-location-grid {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 18px !important;
+      }
+
+      .proj-card,
+      .stack-tile,
+      .tl-card,
+      .location-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+        overflow: hidden;
+      }
+
+      .proj-media {
+        height: auto !important;
+        min-height: 180px !important;
+      }
+
+      .proj-media img {
+        width: 100% !important;
+        height: 200px !important;
+        object-fit: cover !important;
+      }
+
+      .proj-header {
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+      }
+
+      .proj-header h3 {
+        font-size: 1.15rem !important;
+      }
+
+      .db-schema-ui {
+        flex-direction: column !important;
+        gap: 6px !important;
+        padding: 14px !important;
+        text-align: center;
+      }
+
+      .tech-pills {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+      }
+
+      .tech-pills span {
+        font-size: 0.74rem !important;
+        padding: 4px 8px !important;
+      }
+
+      /* Contacto */
+      .contact-neon-box {
+        padding: 28px 16px !important;
+      }
+
+      .contact-btns {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+        width: 100% !important;
+      }
+
+      .contact-btns a {
+        width: 100% !important;
+        box-sizing: border-box;
+        justify-content: center !important;
+        text-align: center !important;
+        font-size: 0.86rem !important;
+        word-break: break-word;
+      }
+
+      /* Modal y selector de temas */
+      .modal-box {
+        width: calc(100% - 24px) !important;
+        max-width: 100% !important;
+        max-height: 85vh !important;
+        overflow-y: auto !important;
+        padding: 20px 16px !important;
+        margin: 12px !important;
+        box-sizing: border-box;
+      }
+
+      .theme-switch {
+        left: 10px !important;
+        right: 10px !important;
+        bottom: 10px !important;
+        transform: none !important;
+        display: flex !important;
+        justify-content: center !important;
+        gap: 6px !important;
+        padding: 6px !important;
+        border-radius: 12px !important;
+        z-index: 999 !important;
+      }
+
+      .theme-switch button {
+        flex: 1 !important;
+        font-size: 0.72rem !important;
+        padding: 6px 8px !important;
+        white-space: nowrap;
+      }
+
+      .footer {
+        padding-bottom: 72px !important;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .bento-metrics {
+        grid-template-columns: 1fr !important;
+      }
+    }
+  </style>
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress"></div>
