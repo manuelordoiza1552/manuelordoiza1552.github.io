@@ -12,11 +12,14 @@ function setTheme(name, save) {
 document.querySelectorAll(".theme-switch button").forEach((b) => b.addEventListener("click", () => setTheme(b.dataset.t, true)));
 setTheme(document.documentElement.dataset.theme);
 
+const hasHover = matchMedia("(hover: hover)").matches;
 const cursorGlow = document.getElementById("cursorGlow");
-document.addEventListener("mousemove", (e) => {
-  cursorGlow.style.left = e.clientX + "px";
-  cursorGlow.style.top = e.clientY + "px";
-});
+if (hasHover && cursorGlow) {
+  document.addEventListener("mousemove", (e) => {
+    cursorGlow.style.left = e.clientX + "px";
+    cursorGlow.style.top = e.clientY + "px";
+  });
+}
 
 const roles = [
   "Diseñador Web & UI/UX",
@@ -104,17 +107,19 @@ function animateParticles() {
 }
 animateParticles();
 
-document.querySelectorAll(".tilt-card").forEach((card) => {
-  card.addEventListener("mousemove", (e) => {
-    const rect = card.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    card.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-4px)`;
+if (hasHover) {
+  document.querySelectorAll(".tilt-card").forEach((card) => {
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-4px)`;
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "perspective(900px) rotateY(0deg) rotateX(0deg) translateY(0px)";
+    });
   });
-  card.addEventListener("mouseleave", () => {
-    card.style.transform = "perspective(900px) rotateY(0deg) rotateX(0deg) translateY(0px)";
-  });
-});
+}
 
 const observer = new IntersectionObserver(
   (entries) => {
@@ -124,7 +129,7 @@ const observer = new IntersectionObserver(
       }
     });
   },
-  { threshold: 0.12 }
+  { threshold: 0.1 }
 );
 document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
@@ -239,7 +244,6 @@ modal.addEventListener("click", (e) => {
 /* ===== Animaciones extra ===== */
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Barra de progreso + scrollspy
 const bar = document.getElementById("scrollProgress");
 const navLinks = [...document.querySelectorAll(".nav-link")];
 const secs = navLinks.map((l) => document.querySelector(l.getAttribute("href")));
@@ -253,7 +257,6 @@ function onScroll() {
 addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
-// Título del hero letra por letra
 (function splitTitle() {
   const h1 = document.querySelector(".hero-title");
   if (!h1 || reduce) return;
@@ -281,7 +284,6 @@ onScroll();
   walk(h1);
 })();
 
-// Entrada escalonada de tarjetas
 document.querySelectorAll(".projects-bento, .stack-bento, .timeline-col, .bento-metrics").forEach((g) => {
   [...g.children].forEach((c, i) => {
     c.style.transitionDelay = `${i * 110}ms`;
@@ -289,7 +291,6 @@ document.querySelectorAll(".projects-bento, .stack-bento, .timeline-col, .bento-
   });
 });
 
-// Contadores
 const countObs = new IntersectionObserver((es) => es.forEach((e) => {
   if (!e.isIntersecting) return;
   countObs.unobserve(e.target);
@@ -303,8 +304,7 @@ const countObs = new IntersectionObserver((es) => es.forEach((e) => {
 }), { threshold: 0.6 });
 document.querySelectorAll("[data-count]").forEach((el) => countObs.observe(el));
 
-// Botones magnéticos
-if (!reduce) {
+if (!reduce && hasHover) {
   document.querySelectorAll(".btn-neon-primary, .btn-neon-outline, .btn-neon-sm").forEach((b) => {
     b.addEventListener("mousemove", (e) => {
       const r = b.getBoundingClientRect();

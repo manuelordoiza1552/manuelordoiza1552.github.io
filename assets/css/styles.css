@@ -934,7 +934,7 @@ h1,h2,h3,.hero-title,.nav-brand,.monogram{font-family:var(--font-display),'Space
 
 [data-theme=sorrow]{--g2:#8fe3d9}[data-theme=vice]{--g2:#ff8a5b}[data-theme=hollow]{--g2:#9ccfe0}
 
-/* ===== Adaptación exclusiva para celular y tablet (sin alterar el PC) ===== */
+/* ===== Vista responsiva para celular y tablet (sin alterar el PC) ===== */
 @media (hover: none) {
   .cursor-glow {
     display: none;
@@ -947,21 +947,33 @@ h1,h2,h3,.hero-title,.nav-brand,.monogram{font-family:var(--font-display),'Space
   }
 
   .floating-nav {
-    width: calc(100% - 24px);
-    left: 12px;
-    top: 12px;
+    width: calc(100% - 20px);
+    left: 10px;
+    top: 10px;
     transform: none;
+    border-radius: 18px;
+    padding: 0.55rem 0.9rem;
+    flex-wrap: wrap;
     justify-content: space-between;
-    padding: 0.55rem 0.95rem;
-    gap: 0.6rem;
+    gap: 0.45rem;
   }
 
   .nav-items {
-    display: none;
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.2rem;
+    padding-top: 0.45rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .nav-link {
+    font-size: 0.74rem;
+    padding: 0.25rem 0.45rem;
   }
 
   .hero {
-    padding: 6.2rem 0 3rem;
+    padding: 7.4rem 0 3rem;
   }
 
   .hero-wrapper,
@@ -973,7 +985,7 @@ h1,h2,h3,.hero-title,.nav-brand,.monogram{font-family:var(--font-display),'Space
   }
 
   .location-pill {
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     padding: 0.35rem 0.8rem;
   }
 
@@ -982,7 +994,7 @@ h1,h2,h3,.hero-title,.nav-brand,.monogram{font-family:var(--font-display),'Space
   }
 
   .typewriter-line {
-    font-size: 0.94rem;
+    font-size: 0.92rem;
     min-height: 2.8em;
   }
 
@@ -1007,7 +1019,7 @@ h1,h2,h3,.hero-title,.nav-brand,.monogram{font-family:var(--font-display),'Space
   }
 
   .metric-box {
-    padding: 0.7rem 0.5rem;
+    padding: 0.7rem 0.45rem;
     text-align: center;
   }
 
@@ -1094,7 +1106,7 @@ h1,h2,h3,.hero-title,.nav-brand,.monogram{font-family:var(--font-display),'Space
   }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 350px) {
   .bento-metrics {
     grid-template-columns: 1fr;
   }
