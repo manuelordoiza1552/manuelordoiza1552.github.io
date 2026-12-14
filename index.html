@@ -8,9 +8,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Cinzel:wght@500;700&family=Bebas+Neue&display=swap" rel="stylesheet" />
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"sorrow"}catch(e){document.documentElement.dataset.theme="sorrow"}</script>
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
 
-  <!-- Ajuste exclusivo para celular y tablet (no afecta al PC) -->
+  <!-- Ajuste responsivo exclusivo para celular y tablet (no altera el diseño en PC) -->
   <style>
     @media (hover: none) {
       .cursor-glow {
@@ -32,7 +32,6 @@
         box-sizing: border-box;
       }
 
-      /* Barra de navegación flotante adaptada a celular */
       .floating-nav {
         width: calc(100% - 20px) !important;
         max-width: 100% !important;
@@ -67,7 +66,6 @@
         white-space: nowrap;
       }
 
-      /* Sección Hero en 1 columna */
       .hero {
         padding-top: 125px !important;
         padding-bottom: 48px !important;
@@ -145,7 +143,6 @@
         line-height: 1.25;
       }
 
-      /* Tarjeta de perfil */
       .profile-card {
         width: 100% !important;
         max-width: 100% !important;
@@ -163,7 +160,6 @@
         gap: 10px !important;
       }
 
-      /* Secciones y grillas en 1 columna */
       .section {
         padding: 56px 0 !important;
       }
@@ -242,7 +238,6 @@
         padding: 4px 8px !important;
       }
 
-      /* Contacto */
       .contact-neon-box {
         padding: 28px 16px !important;
       }
@@ -263,7 +258,6 @@
         word-break: break-word;
       }
 
-      /* Modal y selector de temas */
       .modal-box {
         width: calc(100% - 24px) !important;
         max-width: 100% !important;
@@ -689,6 +683,6 @@
   <!-- Selector de temas: bórralo cuando elijas uno -->
   <div class="theme-switch"><button data-t="sorrow">Sea of Sorrow</button><button data-t="vice">Vice</button><button data-t="hollow">Hollow</button></div>
 
-  <script src="js/main.js"></script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
