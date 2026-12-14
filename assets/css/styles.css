@@ -11,6 +11,8 @@
 
 html {
   scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -18,7 +20,9 @@ body {
   background-color: var(--bg);
   color: var(--text);
   line-height: 1.6;
+  max-width: 100%;
   overflow-x: hidden;
+  position: relative;
 }
 
 #particleCanvas {
@@ -984,9 +988,19 @@ h1,h2,h3,.hero-title,.nav-brand,.monogram{font-family:var(--font-display),'Space
     gap: 1.5rem;
   }
 
+  .hero-wrapper > *,
+  .projects-bento > *,
+  .stack-bento > *,
+  .exp-location-grid > *,
+  .timeline-col > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
   .location-pill {
     font-size: 0.76rem;
     padding: 0.35rem 0.8rem;
+    max-width: 100%;
   }
 
   .hero-title {
@@ -996,6 +1010,8 @@ h1,h2,h3,.hero-title,.nav-brand,.monogram{font-family:var(--font-display),'Space
   .typewriter-line {
     font-size: 0.92rem;
     min-height: 2.8em;
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
 
   .hero-bio {
@@ -1012,6 +1028,14 @@ h1,h2,h3,.hero-title,.nav-brand,.monogram{font-family:var(--font-display),'Space
   .contact-btns a {
     width: 100%;
     text-align: center;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .contact-btns a {
+    font-size: 0.84rem;
+    padding: 0.72rem 0.9rem;
   }
 
   .bento-metrics {

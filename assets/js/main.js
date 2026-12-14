@@ -1,315 +1,367 @@
-document.documentElement.classList.add("js");
-const THEMES = { sorrow: { rise: -0.28, lines: false }, vice: { rise: 0, lines: true }, hollow: { rise: 0.16, lines: false } };
-let T = { rise: 0, lines: true, rgb: ["0,245,212", "255,42,133"] };
-function setTheme(name, save) {
-  if (!THEMES[name]) name = "sorrow";
-  document.documentElement.dataset.theme = name;
-  const cs = getComputedStyle(document.documentElement);
-  T = { ...THEMES[name], rgb: [cs.getPropertyValue("--cyan-rgb").trim(), cs.getPropertyValue("--magenta-rgb").trim()] };
-  document.querySelectorAll(".theme-switch button").forEach((b) => b.classList.toggle("on", b.dataset.t === name));
-  if (save) { try { localStorage.setItem("theme", name); } catch (e) {} }
-}
-document.querySelectorAll(".theme-switch button").forEach((b) => b.addEventListener("click", () => setTheme(b.dataset.t, true)));
-setTheme(document.documentElement.dataset.theme);
+document.documentElement.classList.add('js');
 
-const hasHover = matchMedia("(hover: hover)").matches;
-const cursorGlow = document.getElementById("cursorGlow");
-if (hasHover && cursorGlow) {
-  document.addEventListener("mousemove", (e) => {
-    cursorGlow.style.left = e.clientX + "px";
-    cursorGlow.style.top = e.clientY + "px";
-  });
-}
+document.addEventListener('DOMContentLoaded', () => {
+  const isTouchDevice = window.matchMedia('(hover: none), (pointer: coarse)').matches;
 
-const roles = [
-  "Diseñador Web & UI/UX",
-  "Analista Programador Full-Stack",
-  "Desarrollador PHP / CodeIgniter 4",
-  "Especialista en SQL Server & MySQL"
-];
-let roleIdx = 0;
-let charIdx = 0;
-let deleting = false;
-const typeEl = document.getElementById("typewriterText");
+  /* ===== 1. Selector de Temas (Sea of Sorrow / Vice / Hollow) ===== */
+  const themeButtons = document.querySelectorAll('.theme-switch button');
+  const currentTheme = document.documentElement.dataset.theme || 'sorrow';
 
-function runTypewriter() {
-  const current = roles[roleIdx];
-  if (!deleting) {
-    typeEl.textContent = current.substring(0, charIdx + 1);
-    charIdx++;
-    if (charIdx === current.length) {
-      deleting = true;
-      setTimeout(runTypewriter, 1600);
-      return;
-    }
-  } else {
-    typeEl.textContent = current.substring(0, charIdx - 1);
-    charIdx--;
-    if (charIdx === 0) {
-      deleting = false;
-      roleIdx = (roleIdx + 1) % roles.length;
-    }
-  }
-  setTimeout(runTypewriter, deleting ? 42 : 78);
-}
-runTypewriter();
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem('theme', theme);
+    } catch (e) {}
 
-const canvas = document.getElementById("particleCanvas");
-const ctx = canvas.getContext("2d");
-let particles = [];
-
-function resizeCanvas() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-}
-window.addEventListener("resize", resizeCanvas);
-resizeCanvas();
-
-for (let i = 0; i < 48; i++) {
-  particles.push({
-    x: Math.random() * canvas.width,
-    y: Math.random() * canvas.height,
-    vx: (Math.random() - 0.5) * 0.45,
-    vy: (Math.random() - 0.5) * 0.45,
-    r: Math.random() * 1.8 + 0.6,
-    k: i % 2
-  });
-}
-
-function animateParticles() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  for (let i = 0; i < particles.length; i++) {
-    const p = particles[i];
-    p.x += p.vx;
-    p.y += p.vy;
-    if (T.rise) { p.y += T.rise; p.x += Math.sin(p.y * 0.02) * 0.25; if (p.y < 0) p.y = canvas.height; else if (p.y > canvas.height) p.y = 0; }
-    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(${T.rgb[p.k]}, ${p.k ? 0.35 : 0.5})`;
-    ctx.fill();
-
-    for (let j = i + 1; T.lines && j < particles.length; j++) {
-      const p2 = particles[j];
-      const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-      if (dist < 120) {
-        ctx.beginPath();
-        ctx.moveTo(p.x, p.y);
-        ctx.lineTo(p2.x, p2.y);
-        ctx.strokeStyle = `rgba(${T.rgb[0]}, ${0.12 * (1 - dist / 120)})`;
-        ctx.stroke();
-      }
-    }
-  }
-  requestAnimationFrame(animateParticles);
-}
-animateParticles();
-
-if (hasHover) {
-  document.querySelectorAll(".tilt-card").forEach((card) => {
-    card.addEventListener("mousemove", (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      card.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-4px)`;
+    themeButtons.forEach((btn) => {
+      btn.classList.toggle('on', btn.dataset.t === theme);
     });
-    card.addEventListener("mouseleave", () => {
-      card.style.transform = "perspective(900px) rotateY(0deg) rotateX(0deg) translateY(0px)";
+  }
+
+  applyTheme(currentTheme);
+
+  themeButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyTheme(btn.dataset.t);
     });
   });
-}
 
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
+  /* ===== 2. Barra de progreso y navegación activa al hacer scroll ===== */
+  const scrollProgress = document.getElementById('scrollProgress');
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  function handleScroll() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (scrollProgress && docHeight > 0) {
+      const progress = Math.min(scrollTop / docHeight, 1);
+      scrollProgress.style.transform = `scaleX(${progress})`;
+    }
+
+    let currentId = '';
+    sections.forEach((sec) => {
+      const top = sec.offsetTop - 160;
+      if (scrollTop >= top) {
+        currentId = sec.getAttribute('id');
       }
     });
-  },
-  { threshold: 0.1 }
-);
-document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
-const filterBtns = document.querySelectorAll(".filter-btn");
-const projCards = document.querySelectorAll(".proj-card");
+    navLinks.forEach((link) => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+    });
+  }
 
-filterBtns.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    filterBtns.forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    const filter = btn.getAttribute("data-filter");
-    projCards.forEach((card) => {
-      const cats = card.getAttribute("data-category").split(" ");
-      if (filter === "all" || cats.includes(filter)) {
-        card.classList.remove("hidden-card");
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  handleScroll();
+
+  /* ===== 3. Animación Reveal y contadores al entrar en pantalla ===== */
+  const revealEls = document.querySelectorAll('.reveal');
+  const counters = document.querySelectorAll('[data-count]');
+  let countersStarted = false;
+
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+
+          if (!countersStarted && entry.target.querySelector('[data-count]')) {
+            countersStarted = true;
+            counters.forEach((el) => {
+              const target = parseInt(el.dataset.count, 10) || 0;
+              const prefix = el.dataset.prefix || '';
+              let current = 0;
+              const step = Math.max(1, Math.ceil(target / 25));
+              const timer = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                  el.textContent = `${prefix}${target}`;
+                  clearInterval(timer);
+                } else {
+                  el.textContent = `${prefix}${current}`;
+                }
+              }, 45);
+            });
+          }
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  revealEls.forEach((el) => revealObserver.observe(el));
+
+  /* ===== 4. Efecto Typewriter ===== */
+  const typewriterEl = document.getElementById('typewriterText');
+  const phrases = [
+    'Diseñador Web & Analista Programador',
+    'Full-Stack PHP · C# · Python · SQL',
+    'Interfaces UI/UX & Apps Geolocalizadas',
+    'Arquitectura Segura & Analítica de Datos'
+  ];
+
+  if (typewriterEl) {
+    let phraseIdx = 0;
+    let charIdx = phrases[0].length;
+    let isDeleting = true;
+
+    function typeLoop() {
+      const currentPhrase = phrases[phraseIdx];
+      if (isDeleting) {
+        charIdx--;
+        typewriterEl.textContent = currentPhrase.substring(0, charIdx);
+        if (charIdx === 0) {
+          isDeleting = false;
+          phraseIdx = (phraseIdx + 1) % phrases.length;
+          setTimeout(typeLoop, 350);
+          return;
+        }
+        setTimeout(typeLoop, 32);
       } else {
-        card.classList.add("hidden-card");
+        charIdx++;
+        typewriterEl.textContent = currentPhrase.substring(0, charIdx);
+        if (charIdx === currentPhrase.length) {
+          isDeleting = true;
+          setTimeout(typeLoop, 2200);
+          return;
+        }
+        setTimeout(typeLoop, 58);
       }
-    });
-  });
-});
-
-const copyBtn = document.getElementById("copyEmailBtn");
-if (copyBtn) {
-  copyBtn.addEventListener("click", () => {
-    navigator.clipboard.writeText("Manuelantonio1552@gmail.com");
-    const orig = copyBtn.textContent;
-    copyBtn.textContent = "✓ Copiado";
-    setTimeout(() => (copyBtn.textContent = orig), 2200);
-  });
-}
-
-const modalData = {
-  expuesto: {
-    title: "Expuesto a la Economía — Arquitectura E-Commerce",
-    stack: "PHP 8 · CodeIgniter 4 · MariaDB · Bootstrap 5 · html2pdf.js",
-    media: `<img src="assets/img/expuesto-economia.jpg" style="width:100%;border-radius:12px;margin-bottom:1rem;border:1px solid var(--border-hover);" />`,
-    points: [
-      "Diseño visual limpio orientado a conversión con sección de Ofertas Relámpago y catálogo responsivo.",
-      "Carrito de compras con verificación atómica de inventario y generación automática de comprobantes PDF.",
-      "Panel administrativo CRUD protegido mediante filtros globales HTTP (auth, csrf, secureheaders) y cifrado Bcrypt."
-    ]
-  },
-  geopega: {
-    title: "GeoPega — Arquitectura",
-    stack: "PHP · MySQL · Kotlin · Android Studio · Firebase",
-    media: `<img src="assets/img/geopega.jpg" style="width:100%;border-radius:12px;margin-bottom:1rem;border:1px solid var(--border-hover);" />`,
-    points: [
-      "Plataforma de geolocalización laboral para conectar turnos inmediatos con trabajadores cercanos.",
-      "Identidad gráfica propia, mapas interactivos con marcadores dinámicos y sincronización en tiempo real.",
-      "Arquitectura preparada tanto para navegador web como para aplicación nativa Android en Kotlin."
-    ]
-  },
-  sqlgraficos: {
-    title: "Sistema de Gráficos y Analítica con SQL Server",
-    stack: "C# ASP.NET MVC · SQL Server 2019 · Entity Framework · CanvasJS",
-    media: "",
-    points: [
-      "Dashboard interactivo alimentado mediante consultas optimizadas y vistas en SQL Server 2019.",
-      "Visualización dinámica de ventas, inventario y rendimiento mediante gráficos CanvasJS.",
-      "Control de acceso basado en roles y operaciones CRUD maestro-detalle."
-    ]
-  },
-  tallerdb: {
-    title: "Base de Datos Automatizada — Taller Mecánico",
-    stack: "MariaDB / MySQL · Triggers · Procedimientos Almacenados · Funciones",
-    media: "",
-    points: [
-      "Esquema relacional normalizado de 6 tablas (clientes, vehículos, repuestos, órdenes, detalle y auditorías).",
-      "Triggers automáticos para registro de auditoría y descuento dinámico de stock.",
-      "Procedimientos almacenados CRUD con cursores y manejo de excepciones personalizadas (SIGNAL)."
-    ]
-  },
-  android: {
-    title: "App Móvil de Gestión de Equipos",
-    stack: "Kotlin · Android Studio · Firebase Auth · Realtime Database · SQLite",
-    media: "",
-    points: [
-      "Autenticación segura de usuarios con Firebase Authentication.",
-      "Persistencia híbrida online/offline combinando Firebase Realtime Database y base local SQLite.",
-      "Interfaz nativa fluida construida con ViewBinding, ConstraintLayout y CardView."
-    ]
-  }
-};
-
-const modal = document.getElementById("detailModal");
-const modalBody = document.getElementById("modalBody");
-const closeModalBtn = document.getElementById("closeModalBtn");
-
-document.querySelectorAll("[data-modal]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const item = modalData[btn.getAttribute("data-modal")];
-    if (!item) return;
-    modalBody.innerHTML = `
-      <span class="tag-mono">// DETALLE DEL PROYECTO</span>
-      <h2 style="margin-bottom:0.3rem;">${item.title}</h2>
-      <p style="color:var(--cyan);font-family:'JetBrains Mono',monospace;font-size:0.8rem;margin-bottom:1rem;">${item.stack}</p>
-      ${item.media}
-      <ul style="padding-left:1.2rem;color:var(--soft);display:grid;gap:0.55rem;font-size:0.92rem;">
-        ${item.points.map((pt) => `<li>${pt}</li>`).join("")}
-      </ul>
-    `;
-    modal.classList.add("active");
-  });
-});
-
-closeModalBtn.addEventListener("click", () => modal.classList.remove("active"));
-modal.addEventListener("click", (e) => {
-  if (e.target === modal) modal.classList.remove("active");
-});
-
-/* ===== Animaciones extra ===== */
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-const bar = document.getElementById("scrollProgress");
-const navLinks = [...document.querySelectorAll(".nav-link")];
-const secs = navLinks.map((l) => document.querySelector(l.getAttribute("href")));
-function onScroll() {
-  const d = document.documentElement;
-  bar.style.transform = `scaleX(${d.scrollTop / (d.scrollHeight - d.clientHeight || 1)})`;
-  let cur = 0;
-  secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * 0.4) cur = i; });
-  navLinks.forEach((l, i) => l.classList.toggle("active", i === cur));
-}
-addEventListener("scroll", onScroll, { passive: true });
-onScroll();
-
-(function splitTitle() {
-  const h1 = document.querySelector(".hero-title");
-  if (!h1 || reduce) return;
-  let n = 0;
-  const walk = (node) => [...node.childNodes].forEach((c) => {
-    if (c.nodeType !== 3) {
-      if (c.classList && c.classList.contains("neon-gradient")) {
-        c.classList.add("ch");
-        c.style.animationDelay = `${0.15 + n * 0.05}s, 0s`;
-        return;
-      }
-      return walk(c);
     }
-    const frag = document.createDocumentFragment();
-    [...c.textContent].forEach((ch) => {
-      if (!ch.trim()) return frag.append(ch);
-      const s = document.createElement("span");
-      s.className = "ch";
-      s.textContent = ch;
-      s.style.animationDelay = `${0.15 + n++ * 0.05}s`;
-      frag.append(s);
+
+    setTimeout(typeLoop, 2200);
+  }
+
+  /* ===== 5. Botón Copiar Correo ===== */
+  const copyBtn = document.getElementById('copyEmailBtn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const email = 'Manuelantonio1552@gmail.com';
+      try {
+        await navigator.clipboard.writeText(email);
+        const originalText = copyBtn.textContent;
+        copyBtn.textContent = '¡Copiado! ✓';
+        setTimeout(() => {
+          copyBtn.textContent = originalText;
+        }, 2000);
+      } catch (err) {
+        window.location.href = `mailto:${email}`;
+      }
     });
-    c.replaceWith(frag);
-  });
-  walk(h1);
-})();
+  }
 
-document.querySelectorAll(".projects-bento, .stack-bento, .timeline-col, .bento-metrics").forEach((g) => {
-  [...g.children].forEach((c, i) => {
-    c.style.transitionDelay = `${i * 110}ms`;
-    setTimeout(() => (c.style.transitionDelay = "0s"), 2600 + i * 110);
-  });
-});
+  /* ===== 6. Filtro interactivo de proyectos ===== */
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const projectCards = document.querySelectorAll('.proj-card');
 
-const countObs = new IntersectionObserver((es) => es.forEach((e) => {
-  if (!e.isIntersecting) return;
-  countObs.unobserve(e.target);
-  const el = e.target, end = +el.dataset.count, pre = el.dataset.prefix || "", t0 = performance.now();
-  const tick = (t) => {
-    const p = Math.min((t - t0) / 1300, 1);
-    el.textContent = pre + Math.round(end * (1 - Math.pow(1 - p, 3)));
-    if (p < 1) requestAnimationFrame(tick);
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const filter = btn.dataset.filter;
+      projectCards.forEach((card) => {
+        const categories = (card.dataset.category || '').split(' ');
+        const match = filter === 'all' || categories.includes(filter);
+        card.classList.toggle('hidden-card', !match);
+      });
+    });
+  });
+
+  /* ===== 7. Modal de Arquitectura y Detalles de Proyectos ===== */
+  const modalOverlay = document.getElementById('detailModal');
+  const modalBody = document.getElementById('modalBody');
+  const closeModalBtn = document.getElementById('closeModalBtn');
+
+  const projectDetails = {
+    expuesto: {
+      badge: 'E-COMMERCE · FULL-STACK PHP / CODEIGNITER 4',
+      title: 'Expuesto a la Economía — Arquitectura & Seguridad',
+      summary:
+        'Sistema comercial completo desarrollado para gestión de ventas, catálogo dinámico de productos frescos y retiro/entrega con comprobantes electrónicos.',
+      bullets: [
+        '<strong>Control estricto de inventario:</strong> Validación en tiempo real del stock disponible antes de confirmar el carrito y descuento atómico al generar el pedido.',
+        '<strong>Comprobantes PDF con folio único:</strong> Generación automática de boletas descargables en el cliente mediante html2pdf.js con desglose de productos y totales.',
+        '<strong>Seguridad defensiva (OWASP):</strong> Consultas preparadas contra Inyección SQL, protección CSRF en formularios, sanitización XSS y control de acceso por roles (Administrador / Cliente).',
+        '<strong>Resiliencia local:</strong> Dependencias CSS/JS locales para garantizar continuidad operativa sin caídas por CDNs externos.'
+      ],
+      stack: ['PHP 8', 'CodeIgniter 4', 'MySQL / MariaDB', 'Bootstrap 5', 'html2pdf.js']
+    },
+    geopega: {
+      badge: 'GEOLOCALIZACIÓN · PLATAFORMA WEB & MÓVIL',
+      title: 'GeoPega — Intermediación Laboral Cercana',
+      summary:
+        'Ecosistema digital pensado para conectar ofertas laborales rápidas y turnos locales con trabajadores disponibles según su ubicación geográfica en tiempo real.',
+      bullets: [
+        '<strong>Mapa interactivo de oportunidades:</strong> Visualización de vacantes cercanas mediante marcadores geolocalizados con información de tarifa, horario y distancia.',
+        '<strong>Flujo ágil de postulación:</strong> Publicación simplificada para comercios locales y postulación directa desde dispositivos móviles.',
+        '<strong>Arquitectura híbrida:</strong> Backend relacional estructurado con consultas parametrizadas y proyección nativa en Android con Kotlin y servicios en la nube.'
+      ],
+      stack: ['PHP 8', 'MySQL', 'Kotlin', 'Android Studio', 'Firebase', 'UI/UX']
+    },
+    sqlgraficos: {
+      badge: 'BUSINESS INTELLIGENCE · C# ASP.NET & SQL SERVER',
+      title: 'Sistema de Gráficos y Analítica SQL Server 2019',
+      summary:
+        'Solución empresarial enfocada en transformar registros transaccionales en indicadores visuales para la toma de decisiones comerciales.',
+      bullets: [
+        '<strong>Modelado y consultas optimizadas:</strong> Uso de vistas indexadas y procedimientos almacenados en SQL Server 2019 para consolidar métricas por período y categoría.',
+        '<strong>Integración ORM:</strong> Acceso a datos tipado mediante Entity Framework sobre arquitectura ASP.NET MVC.',
+        '<strong>Visualización dinámica:</strong> Renderizado de gráficos interactivos con CanvasJS y reportes maestro-detalle listos para auditoría.'
+      ],
+      stack: ['C# ASP.NET MVC', 'SQL Server 2019', 'Entity Framework', 'CanvasJS']
+    },
+    tallerdb: {
+      badge: 'INGENIERÍA DE DATOS · MYSQL / MARIADB',
+      title: 'Base de Datos Automatizada — Taller Mecánico',
+      summary:
+        'Diseño relacional normalizado de 6 tablas con lógica de negocio encapsulada directamente en el motor de base de datos.',
+      bullets: [
+        '<strong>Triggers de auditoría y stock:</strong> Registro automático de historial de cambios y descuento instantáneo de repuestos al asociarlos a una orden de trabajo.',
+        '<strong>Procedimientos con cursores y control de errores:</strong> Procesamiento por lotes con manejo explícito de excepciones SQL (DECLARE HANDLER) y transacciones seguras.',
+        '<strong>Integridad referencial:</strong> Restricciones de claves foráneas, índices compuestos y funciones almacenadas para cálculo de subtotales.'
+      ],
+      stack: ['MySQL / MariaDB', 'Triggers', 'Stored Procedures', 'Cursores SQL']
+    },
+    android: {
+      badge: 'DESARROLLO MÓVIL NATIVO · KOTLIN',
+      title: 'App Móvil de Gestión de Equipos (Offline-First)',
+      summary:
+        'Aplicación nativa para Android orientada al registro y trazabilidad de equipos en terreno, incluso en zonas sin cobertura estable.',
+      bullets: [
+        '<strong>Sincronización híbrida:</strong> Persistencia local inmediata con SQLite y sincronización en la nube con Firebase Realtime Database al recuperar conexión.',
+        '<strong>Autenticación segura:</strong> Gestión de sesiones de usuario mediante Firebase Authentication.',
+        '<strong>Interfaz nativa fluida:</strong> Construida en Kotlin utilizando ViewBinding y ConstraintLayout adaptable a distintas pantallas.'
+      ],
+      stack: ['Kotlin', 'Android Studio', 'Firebase Auth', 'Realtime DB', 'SQLite']
+    }
   };
-  requestAnimationFrame(tick);
-}), { threshold: 0.6 });
-document.querySelectorAll("[data-count]").forEach((el) => countObs.observe(el));
 
-if (!reduce && hasHover) {
-  document.querySelectorAll(".btn-neon-primary, .btn-neon-outline, .btn-neon-sm").forEach((b) => {
-    b.addEventListener("mousemove", (e) => {
-      const r = b.getBoundingClientRect();
-      b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px, ${(e.clientY - r.top - r.height / 2) * 0.35}px)`;
-    });
-    b.addEventListener("mouseleave", () => (b.style.transform = ""));
+  function openModal(key) {
+    const data = projectDetails[key];
+    if (!data || !modalOverlay || !modalBody) return;
+
+    modalBody.innerHTML = `
+      <span class="tag-mono" style="margin-bottom:0.4rem;">${data.badge}</span>
+      <h3 style="font-size:1.35rem;margin-bottom:0.75rem;color:var(--text);">${data.title}</h3>
+      <p style="color:var(--soft);font-size:0.92rem;margin-bottom:1rem;">${data.summary}</p>
+      <ul style="list-style:none;display:grid;gap:0.65rem;margin-bottom:1.2rem;font-size:0.88rem;color:var(--muted);">
+        ${data.bullets.map((item) => `<li style="padding-left:1rem;border-left:2px solid var(--cyan);">${item}</li>`).join('')}
+      </ul>
+      <div class="tech-pills" style="margin-bottom:0;">
+        ${data.stack.map((tech) => `<span>${tech}</span>`).join('')}
+      </div>
+    `;
+    modalOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    if (!modalOverlay) return;
+    modalOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.btn-detail[data-modal]').forEach((btn) => {
+    btn.addEventListener('click', () => openModal(btn.dataset.modal));
   });
-}
+
+  if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+  if (modalOverlay) {
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) closeModal();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  /* ===== 8. Efectos de Cursor y Tilt 3D (solo PC con mouse) ===== */
+  if (!isTouchDevice) {
+    const cursorGlow = document.getElementById('cursorGlow');
+    if (cursorGlow) {
+      window.addEventListener(
+        'mousemove',
+        (e) => {
+          cursorGlow.style.left = `${e.clientX}px`;
+          cursorGlow.style.top = `${e.clientY}px`;
+        },
+        { passive: true }
+      );
+    }
+
+    document.querySelectorAll('.tilt-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg) translateY(-3px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+
+  /* ===== 9. Partículas de fondo adaptadas al tema ===== */
+  const canvas = document.getElementById('particleCanvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    window.addEventListener(
+      'resize',
+      () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      },
+      { passive: true }
+    );
+
+    const count = width < 768 ? 26 : 52;
+    const particles = Array.from({ length: count }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      r: Math.random() * 2 + 0.8
+    }));
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, width, height);
+      const styles = getComputedStyle(document.documentElement);
+      const cyanRgb = styles.getPropertyValue('--cyan-rgb').trim() || '79,209,197';
+
+      particles.forEach((p, i) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${cyanRgb}, 0.45)`;
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+          if (dist < 115) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(${cyanRgb}, ${0.12 * (1 - dist / 115)})`;
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
+          }
+        }
+      });
+
+      requestAnimationFrame(drawParticles);
+    }
+
+    drawParticles();
+  }
+});
